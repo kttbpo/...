@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>😮😮</title>
+
+<style>
+body{
+    background:#da64fd;
+    font-family: Georgia, serif;
+    margin:0;
+    text-align:center;
+}
+
+/* FIRST PAGE */
+#cover{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:32px;
+}
+
+/* SECOND PAGE */
+.container{
+    display:none;
+    max-width:600px;
+    margin:0 auto;
+    padding-top:80px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.top-image{
+    height:100%;
+    width:200px;
+    display:block;
+    margin:0 auto 20px auto;
+    cursor:pointer;
+}
+
+#text{
+    font-size:18px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="cover">
+To you!
+<br>
+<br>
+
+(might wanna turn your vol up a bit aswell)
+</div>
+
+
+
+<div class="container" id="main">
+
+<img id="topImage"
+     src="doomm.jpg"
+     class="top-image"
+     onclick="changeImage()">
+
+<div id="text"></div>
+
+</div>
+
+<audio id="music" loop>
+<source src="nothing’s gonna hurt you baby.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `merry christmas my very very pretty rowinaaaa. js wanted to let u know how much u mean and matter to me, I genuinely think i wouldn't be here anymore if it wasn't for you. mahal na mahal ko ikaw. and do believe me when i tell you na you deserve all the good things this world has to offer, perhaps even more. wanna let u know na even in times where hindi tayo okay or i get upset, hinding-hindi magbabago ang kung papaano ko ikaw mahal na mahal. you're a very special person rowi, lalo na sa'kin. i pray someday we'll actually be able to spend christmas together, maybe even spend the rest of our lives together. only time will tell. i love youuu kahet mabahu ekaw😳😳🥰🥰😚😚😍😍🔥🔥💯💯💥💥🗣️🗣️😎😎🫠🫠🧎🧎🛐🛐🛐🛐✅✅❤️‍🩹❤️‍🩹🎉🎉`;
+
+let i = 0;
+let opened = false;
+
+function type(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(type, 28);
+    }
+}
+
+function changeImage(){
+    const img = document.getElementById("topImage");
+    if(img.src.includes("doomm.jpg")){
+        img.src = "doomm.jpg.jpg";
+    } else {
+        img.src = "doomm.jpg.jpg";
+    }
+}
+
+/* CLICK ANYWHERE */
+document.addEventListener("click", function(){
+    if(!opened){
+        opened = true;
+        document.getElementById("cover").style.display="none";
+        document.getElementById("main").style.display="block";
+        document.getElementById("music").play();
+        type();
+    }
+});
+</script>
+
+</body>
+</html>
